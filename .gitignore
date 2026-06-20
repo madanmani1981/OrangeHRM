@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+reports/
+artifacts/
+test-results/
+playwright-report/
+.cache/
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,60 @@
+{
+  "name": "orangehrm-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise Playwright and Cucumber BDD automation framework",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "cucumber.js",
+  "scripts": {
+    "test": "cucumber-js --profile default",
+    "test:chromium": "cross-env BROWSER=chromium cucumber-js --profile default",
+    "test:firefox": "cross-env BROWSER=firefox cucumber-js --profile default",
+    "test:webkit": "cross-env BROWSER=webkit cucumber-js --profile default",
+    "test:all-browsers": "concurrently --kill-others-on-fail --names chromium,firefox,webkit \"npm:test:chromium\" \"npm:test:firefox\" \"npm:test:webkit\"",
+    "test:headed": "cross-env HEADLESS=false cucumber-js --profile default",
+    "test:parallel": "cross-env WORKERS=4 cucumber-js --profile default",
+    "test:smoke": "cucumber-js --profile default --tags @smoke",
+    "test:regression": "cucumber-js --profile default --tags @regression",
+    "test:wip": "cross-env INCLUDE_WIP=true DISABLE_ALLURE=true cucumber-js --profile default --tags @wip --dry-run",
+    "test:dry-run": "cross-env DISABLE_ALLURE=true cucumber-js --profile default --dry-run",
+    "test:focus": "cucumber-js --profile default",
+    "test:unit": "node --test unit/**/*.test.js",
+    "check:architecture": "node scripts/architecture-check.mjs",
+    "report:generate": "cross-env ALLURE_NO_ANALYTICS=1 allure generate reports/allure-results --clean -o reports/allure-report",
+    "report:open": "allure open reports/allure-report",
+    "install:browsers": "playwright install",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate:config": "node -e \"import('./config/config-loader.js').then(({ config }) => console.log(JSON.stringify(config, null, 2)))\""
+  },
+  "dependencies": {
+    "playwright": "^1.61.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.0.0",
+    "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.1.0",
+    "@playwright/test": "^1.60.0",
+    "allure-commandline": "^2.42.1",
+    "allure-cucumberjs": "^3.10.0",
+    "allure-playwright": "^3.10.0",
+    "concurrently": "^10.0.3",
+    "cross-env": "^10.1.0",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^17.4.2",
+    "eslint": "^10.5.0",
+    "globals": "^17.6.0",
+    "js-yaml": "^4.2.0",
+    "prettier": "^3.8.4",
+    "read-excel-file": "^9.2.0",
+    "winston": "^3.19.0",
+    "zod": "^4.4.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

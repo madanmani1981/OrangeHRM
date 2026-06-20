@@ -1,4 +1,4 @@
-@directory @regression @wip
+@directory @regression
 Feature: Employee directory
   Authenticated users must find current employees using directory information.
 

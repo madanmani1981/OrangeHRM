@@ -1,4 +1,4 @@
-@buzz @regression @wip
+@buzz @regression
 Feature: Buzz workplace newsfeed
   Authenticated users must publish and interact with permitted workplace posts.
 

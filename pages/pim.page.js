@@ -132,7 +132,7 @@ export class PimPage extends BasePage {
     await this.page.getByPlaceholder('Username').fill(employee.username);
     await this.page.getByPlaceholder('Password').fill(employee.password);
     await this.page.getByRole('button', { name: /login/i }).click();
-    await expect(this.page).toHaveURL(/dashboard/);
+    await expect(this.page).not.toHaveURL(/\/auth\/login/);
   }
 
   async seedEmployeesForSearch() {

@@ -1,4 +1,4 @@
-@claim @regression @wip
+@claim @regression
 Feature: Employee expense claims
   Employees and administrators must manage claims from configuration through payment.
 

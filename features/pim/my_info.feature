@@ -1,4 +1,4 @@
-@my-info @regression @wip
+@my-info @regression
 Feature: Employee self-service profile
   Employees must maintain permitted profile information and attachments.
 

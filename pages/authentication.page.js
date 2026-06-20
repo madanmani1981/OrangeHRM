@@ -27,7 +27,12 @@ export class AuthenticationPage extends BasePage {
   }
 
   async ensureAdministrator() {
-    if (!this.context?.get('preauthenticated')) await this.loginAs('admin');
+    await this.open('/web/index.php/dashboard/index');
+    await this.page.waitForLoadState('domcontentloaded').catch(() => {});
+    if (/\/auth\/login/.test(this.page.url())) {
+      await this.login(config.users.admin.username, config.users.admin.password);
+      await this.page.waitForURL(/dashboard/);
+    }
   }
 
   async forgotPassword() {

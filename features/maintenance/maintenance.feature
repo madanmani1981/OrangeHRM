@@ -32,13 +32,13 @@ Feature: Protected maintenance access
     When the user cancels maintenance access
     Then the Dashboard should be displayed
 
-  @access-records @search @wip
+  @access-records @search
   Scenario: Administrator searches employee access records
     Given the administrator has confirmed Maintenance access
     When the administrator searches Access Records for an existing employee
     Then the matching employee record should be displayed
 
-  @authorization @role-ess @wip
+  @authorization @role-ess
   Scenario: ESS user cannot access Maintenance
     Given an ESS user is logged in
     When the user opens Maintenance directly

@@ -5,6 +5,7 @@ Given('an employee without a system account exists', async function () {
 });
 
 Given('an ESS user is logged in', async function () {
+  await this.app.auth.ensureAdministrator();
   await this.app.pim.createEmployeeWithLogin();
   await this.app.pim.signInAsCurrentEmployee();
 });
@@ -58,14 +59,26 @@ When('the administrator creates a unique record in {string}', async function (ca
 });
 
 When('the administrator updates the record', async function () {
+  if (this.app.claim.hasActiveCatalogRecord()) {
+    await this.app.claim.updateRecord();
+    return;
+  }
   await this.app.admin.updateCatalogRecord();
 });
 
 When('the administrator confirms deletion of the record', async function () {
+  if (this.app.claim.hasActiveCatalogRecord()) {
+    await this.app.claim.deleteRecord();
+    return;
+  }
   await this.app.admin.deleteCatalogRecord();
 });
 
 Then('the record should no longer be listed', async function () {
+  if (this.app.claim.hasActiveCatalogRecord()) {
+    await this.app.claim.assertRecordMissing();
+    return;
+  }
   await this.app.admin.assertCatalogRecordMissing();
 });
 

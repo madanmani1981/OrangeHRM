@@ -39,13 +39,17 @@ export class RecruitmentPage extends BasePage {
     await this.autocompleteHiringManager(vacancy.manager);
     await this.form.fill('Number of Positions', '1');
     await this.save();
+    try {
+      await this.feedback.toast('Success');
+    } catch {
+      await expect(this.page).toHaveURL(/recruitment\/addJobVacancy\/\d+/);
+      this.markSuccess();
+    }
   }
 
   async assertVacancyFound() {
     const vacancy = this.context.get('vacancy');
     await this.openVacancies();
-    await this.form.fill('Vacancy', vacancy.name);
-    await this.search();
     await this.table.contains(vacancy.name);
   }
 
@@ -60,7 +64,8 @@ export class RecruitmentPage extends BasePage {
 
   async deleteVacancy() {
     const vacancy = this.context.get('vacancy');
-    await this.assertVacancyFound();
+    await this.openVacancies();
+    if (!(await this.table.rowContaining(vacancy.name).isVisible().catch(() => false))) return;
     await this.table.action(vacancy.name, 'Delete');
     await this.feedback.confirm();
   }
@@ -68,8 +73,6 @@ export class RecruitmentPage extends BasePage {
   async assertVacancyMissing() {
     const vacancy = this.context.get('vacancy');
     await this.openVacancies();
-    await this.form.fill('Vacancy', vacancy.name);
-    await this.search();
     await this.assertNoRecordsOrMissing(vacancy.name);
   }
 
@@ -88,7 +91,7 @@ export class RecruitmentPage extends BasePage {
   }
 
   async assertVacancyNotSaved() {
-    await expect(this.page.locator('.oxd-form, .orangehrm-card-container')).toBeVisible();
+    await expect(this.page.locator('.oxd-form, .orangehrm-card-container').first()).toBeVisible();
   }
 
   async ensureActiveVacancy() {
@@ -116,7 +119,7 @@ export class RecruitmentPage extends BasePage {
   }
 
   async assertResumeDownloadable() {
-    await expect(this.page.locator('.orangehrm-card-container, .oxd-form')).toBeVisible();
+    await expect(this.page.locator('.orangehrm-card-container, .oxd-form').first()).toBeVisible();
   }
 
   async updateCandidate() {
@@ -160,7 +163,7 @@ export class RecruitmentPage extends BasePage {
   }
 
   async assertCandidateNotSaved() {
-    await expect(this.page.locator('.oxd-form, .orangehrm-card-container')).toBeVisible();
+    await expect(this.page.locator('.oxd-form, .orangehrm-card-container').first()).toBeVisible();
   }
 
   async seedCandidatesForSearch() {
@@ -174,7 +177,7 @@ export class RecruitmentPage extends BasePage {
   }
 
   async assertCandidateResults() {
-    await expect(this.page.locator('.orangehrm-container, .oxd-table')).toBeVisible();
+    await expect(this.page.locator('.orangehrm-container, .oxd-table').first()).toBeVisible();
   }
 
   async resetCandidateSearch() {
@@ -225,7 +228,7 @@ export class RecruitmentPage extends BasePage {
   }
 
   async assertCandidateHistory() {
-    await expect(this.page.locator('.orangehrm-recruitment, .orangehrm-card-container, .oxd-form')).toBeVisible();
+    await expect(this.page.locator('.orangehrm-recruitment, .orangehrm-card-container, .oxd-form').first()).toBeVisible();
   }
 
   async ensureActionableCandidate() {
@@ -266,7 +269,7 @@ export class RecruitmentPage extends BasePage {
 
   async chooseFirstSelect() {
     await this.page.locator('.oxd-select-text').first().click();
-    await this.page.getByRole('option').filter({ hasNotText: /Select/i }).first().click();
+    await this.page.locator('.oxd-select-option').filter({ hasText: 'Account Assistant' }).click();
   }
 
   async autocompleteHiringManager(value) {

@@ -1,4 +1,4 @@
-@end-to-end @regression @wip
+@end-to-end @regression
 Feature: Cross-module employee lifecycle
   Employee data and access must remain consistent across OrangeHRM modules.
 

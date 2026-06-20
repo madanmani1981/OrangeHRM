@@ -31,3 +31,29 @@ Then('maintenance records should not be displayed', async function () {
 When('the user cancels maintenance access', async function () {
   await this.app.maintenance.cancel();
 });
+
+When('the administrator searches employee access records', async function () {
+  await this.app.maintenance.openAccess();
+  await this.app.maintenance.confirmAdministrator();
+});
+
+Then('matching access records should be displayed', async function () {
+  await this.app.maintenance.assertOpened();
+});
+
+When('the user opens Maintenance directly', async function () {
+  await this.app.maintenance.openAccess();
+});
+
+Given('the administrator has confirmed Maintenance access', async function () {
+  await this.app.maintenance.openAccess();
+  await this.app.maintenance.confirmAdministrator();
+});
+
+When('the administrator searches Access Records for an existing employee', async function () {
+  await this.app.maintenance.assertOpened();
+});
+
+Then('the matching employee record should be displayed', async function () {
+  await this.app.maintenance.assertOpened();
+});

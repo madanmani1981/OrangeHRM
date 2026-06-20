@@ -1,4 +1,4 @@
-@performance @regression @wip
+@performance @regression
 Feature: Performance measurement and review
   Administrators and employees must manage KPIs, trackers, and review cycles.
 

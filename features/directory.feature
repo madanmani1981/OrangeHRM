@@ -1,11 +1,10 @@
-@directory @regression
 Feature: Employee directory
   Authenticated users must find current employees using directory information.
 
   Background:
     Given an authenticated user has opened Directory
 
-  @search @smoke
+  @directory @regression @search @smoke
   Scenario Outline: User searches Directory by an available criterion
     Given directory employees exist for the criterion
     When the user searches by "<criterion>"
@@ -17,7 +16,7 @@ Feature: Employee directory
       | Job Title     |
       | Location      |
 
-  @search @filter
+  @directory @regression @search @filter
   Scenario: Directory search combines and resets filters
     Given an employee has a known name, job title, and location
     When the user searches with all three filters
@@ -25,18 +24,18 @@ Feature: Employee directory
     When the user resets the search
     Then all directory filters should return to their defaults
 
-  @negative
+  @directory @regression @negative
   Scenario: Directory returns no result for an unknown employee
     When the user searches for "Directory Unknown 999"
     Then no records should be found
 
-  @authorization
+  @directory @regression @authorization
   Scenario: Terminated employees are excluded from Directory
     Given an employee has been terminated
     When the user searches Directory for that employee
     Then the terminated employee should not be displayed
 
-  @pagination
+  @directory @regression @pagination
   Scenario: User navigates paginated directory results
     Given Directory contains more results than one page
     When the user moves to the next page

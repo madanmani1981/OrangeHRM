@@ -1,4 +1,3 @@
-@my-info @regression
 Feature: Employee self-service profile
   Employees must maintain permitted profile information and attachments.
 
@@ -6,14 +5,14 @@ Feature: Employee self-service profile
     Given an ESS user is logged in
     And My Info is open
 
-  @crud @smoke
+  @my-info @regression @crud @smoke
   Scenario: Employee updates personal and contact information
     When the employee updates valid personal details
     And updates valid contact details
     Then success toasts should confirm both updates
     And the changed profile information should persist
 
-  @validation
+  @my-info @regression @validation
   Scenario Outline: Personal details validate required and date values
     When the employee enters "<condition>" in personal details
     Then the profile should not be saved
@@ -26,7 +25,7 @@ Feature: Employee self-service profile
       | invalid date of birth     | valid-date validation |
       | invalid license expiry date | valid-date validation |
 
-  @related-records @crud
+  @my-info @regression @related-records @crud
   Scenario Outline: Employee maintains a related profile record
     When the employee creates a valid record in "<section>"
     Then a success toast should confirm the record was saved
@@ -43,7 +42,7 @@ Feature: Employee self-service profile
       | Qualifications     |
       | Memberships        |
 
-  @attachments @upload @download
+  @my-info @regression @attachments @upload @download
   Scenario Outline: Employee attachment workflow validates files
     When the employee uploads "<file>" to a profile section
     Then the attachment outcome should be "<outcome>"
@@ -54,7 +53,7 @@ Feature: Employee self-service profile
       | an unsupported file type     | file rejected              |
       | a file larger than the limit | size validation displayed  |
 
-  @authorization
+  @my-info @regression @authorization
   Scenario: ESS user cannot change administrator-managed employment data
     When the employee opens Job and Salary information
     Then protected employment fields should not be editable

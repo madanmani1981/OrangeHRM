@@ -1,11 +1,10 @@
-@recruitment @regression
 Feature: Vacancy and candidate recruitment
   Recruiters must manage vacancies and move candidates through the hiring workflow.
 
   Background:
     Given the administrator is logged in
 
-  @vacancy @crud
+  @recruitment @regression @vacancy @crud
   Scenario: Administrator manages a vacancy through its lifecycle
     Given a job title and hiring manager exist
     When the administrator creates a vacancy with a unique name
@@ -15,7 +14,7 @@ Feature: Vacancy and candidate recruitment
     When the administrator confirms deletion of the vacancy
     Then the vacancy should not be found
 
-  @vacancy @validation
+  @recruitment @regression @vacancy @validation
   Scenario Outline: Vacancy creation validates business data
     When the administrator submits a vacancy with "<condition>"
     Then the vacancy should not be saved
@@ -28,7 +27,7 @@ Feature: Vacancy and candidate recruitment
       | hiring manager empty         | Required          |
       | nonnumeric position count    | number validation |
 
-  @candidate @crud @upload
+  @recruitment @regression @candidate @crud @upload
   Scenario: Recruiter manages a candidate application
     Given an active vacancy exists
     When the recruiter adds a candidate with valid contact details and a supported resume
@@ -39,7 +38,7 @@ Feature: Vacancy and candidate recruitment
     When the recruiter confirms deletion of the candidate
     Then the candidate should not be found
 
-  @candidate @validation
+  @recruitment @regression @candidate @validation
   Scenario Outline: Candidate creation rejects invalid data
     When the recruiter submits a candidate with "<condition>"
     Then the candidate should not be saved
@@ -54,7 +53,7 @@ Feature: Vacancy and candidate recruitment
       | unsupported resume type    | file rejected           |
       | resume larger than the limit | size validation       |
 
-  @candidate @search @filter
+  @recruitment @regression @candidate @search @filter
   Scenario: Candidate search combines and resets filters
     Given candidates exist across vacancies, statuses, dates, and application methods
     When the recruiter filters candidates by all supported criteria
@@ -62,7 +61,7 @@ Feature: Vacancy and candidate recruitment
     When the recruiter resets the search
     Then all candidate filters should return to their defaults
 
-  @candidate @workflow @smoke
+  @recruitment @regression @candidate @workflow @smoke
   Scenario: Recruiter completes the successful hiring workflow
     Given a candidate is in Applied status
     When the recruiter shortlists the candidate
@@ -73,7 +72,7 @@ Feature: Vacancy and candidate recruitment
     Then the candidate status should be Hired
     And candidate history should show the completed stages
 
-  @candidate @workflow @negative
+  @recruitment @regression @candidate @workflow @negative
   Scenario: Recruiter rejects a candidate
     Given a candidate is in an actionable recruitment stage
     When the recruiter rejects the candidate

@@ -1,11 +1,10 @@
-@admin @regression
 Feature: User, organization, and reference-data administration
   Administrators must maintain access and shared HR reference data.
 
   Background:
     Given the administrator is logged in
 
-  @users @crud @smoke
+  @admin @regression @users @crud @smoke
   Scenario Outline: Administrator manages a system user
     Given an employee without a system account exists
     When the administrator creates an enabled "<role>" user with a unique username
@@ -22,7 +21,7 @@ Feature: User, organization, and reference-data administration
       | Admin |
       | ESS   |
 
-  @users @validation
+  @admin @regression @users @validation
   Scenario Outline: System-user validation prevents invalid accounts
     When the administrator submits a system user with "<condition>"
     Then the account should not be saved
@@ -35,7 +34,7 @@ Feature: User, organization, and reference-data administration
       | mismatched passwords       | Passwords do not match |
       | an employee not selected   | Invalid                |
 
-  @users @search
+  @admin @regression @users @search
   Scenario: System-user search combines and resets filters
     Given system users with different roles and statuses exist
     When the administrator searches by username, role, employee, and status
@@ -43,7 +42,7 @@ Feature: User, organization, and reference-data administration
     When the administrator resets the search
     Then all user filters should return to their defaults
 
-  @reference-data @crud
+  @admin @regression @reference-data @crud
   Scenario Outline: Administrator maintains shared reference data
     When the administrator creates a unique record in "<catalog>"
     Then a success toast should confirm the record was saved
@@ -63,7 +62,7 @@ Feature: User, organization, and reference-data administration
       | Memberships         |
       | Nationalities       |
 
-  @reference-data @validation
+  @admin @regression @reference-data @validation
   Scenario Outline: Reference-data records require a name
     When the administrator adds a record without a name in "<catalog>"
     Then Name should show the message "Required"
@@ -74,7 +73,7 @@ Feature: User, organization, and reference-data administration
       | Skills        |
       | Nationalities |
 
-  @organization @crud
+  @admin @regression @organization @crud
   Scenario: Administrator maintains a location through its lifecycle
     When the administrator creates a location with a unique name and valid address
     Then the location should be found by its search filters
@@ -83,7 +82,7 @@ Feature: User, organization, and reference-data administration
     When the administrator confirms deletion of the location
     Then the location should not be found
 
-  @authorization @role-ess
+  @admin @regression @authorization @role-ess
   Scenario: ESS user cannot access administration
     Given an ESS user is logged in
     When the user opens an Admin route directly

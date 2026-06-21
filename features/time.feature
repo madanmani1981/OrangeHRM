@@ -1,11 +1,10 @@
-@time @regression
 Feature: Project time, timesheets, and attendance
   Employees must record time while managers control projects and approvals.
 
   Background:
     Given the administrator is logged in
 
-  @project @crud
+  @time @regression @project @crud
   Scenario: Administrator manages a customer, project, and activity
     When the administrator creates a unique customer
     And creates a project and activity for that customer
@@ -15,7 +14,7 @@ Feature: Project time, timesheets, and attendance
     When the administrator deletes the project and customer
     Then they should no longer be listed
 
-  @project @validation
+  @time @regression @project @validation
   Scenario Outline: Project creation validates mandatory data
     When the administrator creates a project with "<field>" empty
     Then "<field>" should show the message "Required"
@@ -27,7 +26,7 @@ Feature: Project time, timesheets, and attendance
       | Project Name          |
       | Project Administrator |
 
-  @timesheet @approval @role-based @smoke
+  @time @regression @timesheet @approval @role-based @smoke
   Scenario Outline: Manager processes an employee timesheet
     Given an employee records project hours and submits a timesheet
     When the manager "<decision>" the submitted timesheet with a comment
@@ -39,7 +38,7 @@ Feature: Project time, timesheets, and attendance
       | approves | Approved |
       | rejects  | Rejected |
 
-  @timesheet @validation
+  @time @regression @timesheet @validation
   Scenario Outline: Timesheet rejects invalid hour entries
     When the employee enters "<hours>" for one day
     Then the time entry outcome should be "<outcome>"
@@ -50,7 +49,7 @@ Feature: Project time, timesheets, and attendance
       | negative    | value rejected         |
       | valid decimal | value accepted       |
 
-  @attendance @role-ess
+  @time @regression @attendance @role-ess
   Scenario: Employee completes a punch-in and punch-out cycle
     Given the employee is punched out
     When the employee punches in with a valid timestamp and note
@@ -59,14 +58,14 @@ Feature: Project time, timesheets, and attendance
     Then the employee should be Punched Out
     And attendance records should contain both timestamps and the duration
 
-  @attendance @validation
+  @time @regression @attendance @validation
   Scenario: Punch-out cannot precede punch-in
     Given the employee is punched in
     When the employee enters a punch-out time before punch-in
     Then the attendance record should not be completed
     And a date-time validation message should be displayed
 
-  @reports @filter
+  @time @regression @reports @filter
   Scenario Outline: Administrator generates a time report
     Given matching time records exist
     When the administrator runs "<report>" with valid filters
@@ -79,7 +78,7 @@ Feature: Project time, timesheets, and attendance
       | Employee Report    |
       | Attendance Summary |
 
-  @authorization @role-ess
+  @time @regression @authorization @role-ess
   Scenario: ESS user cannot approve another employee's time
     Given an ESS user is logged in
     When the user opens manager time routes directly

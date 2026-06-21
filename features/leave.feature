@@ -1,11 +1,10 @@
-@leave @regression
 Feature: Leave entitlement and request processing
   Employees and managers must manage leave against available entitlements.
 
   Background:
     Given the administrator is logged in
 
-  @configuration @crud
+  @leave @regression @configuration @crud
   Scenario: Administrator maintains a leave type
     When the administrator creates a unique leave type
     Then a success toast should confirm the leave type was saved
@@ -14,7 +13,7 @@ Feature: Leave entitlement and request processing
     When the administrator confirms deletion of the leave type
     Then the leave type should no longer be listed
 
-  @entitlement
+  @leave @regression @entitlement
   Scenario Outline: Administrator grants a valid leave entitlement
     Given an active employee and leave type exist
     When the administrator grants "<days>" days for the current leave period
@@ -26,7 +25,7 @@ Feature: Leave entitlement and request processing
       | 1    |
       | 0.5  |
 
-  @entitlement @validation
+  @leave @regression @entitlement @validation
   Scenario Outline: Entitlement rejects invalid values
     When the administrator submits an entitlement with "<condition>"
     Then the entitlement should not be saved
@@ -39,7 +38,7 @@ Feature: Leave entitlement and request processing
       | entitlement empty   | Required          |
       | nonnumeric entitlement | number validation |
 
-  @request @approval @role-based @smoke
+  @leave @regression @request @approval @role-based @smoke
   Scenario Outline: Manager processes an employee leave request
     Given an employee has sufficient leave entitlement
     And the employee submits a valid future leave request
@@ -52,14 +51,14 @@ Feature: Leave entitlement and request processing
       | approves | Scheduled |
       | rejects  | Rejected  |
 
-  @request @negative
+  @leave @regression @request @negative
   Scenario: Employee cannot request leave beyond the available balance
     Given an employee has insufficient leave entitlement
     When the employee requests more leave than the available balance
     Then the request should not be submitted
     And an insufficient-balance message should be displayed
 
-  @request @date-picker @validation
+  @leave @regression @request @date-picker @validation
   Scenario Outline: Leave request validates date input
     When the employee submits leave with "<condition>"
     Then the leave request should not be submitted
@@ -72,7 +71,7 @@ Feature: Leave entitlement and request processing
       | invalid date format       | valid-date validation  |
       | to date before from date  | date-range validation  |
 
-  @search @filter
+  @leave @regression @search @filter
   Scenario: Leave List combines and resets filters
     Given leave requests exist across employees, types, statuses, dates, and sub-units
     When the administrator filters Leave List by all supported criteria
@@ -80,7 +79,7 @@ Feature: Leave entitlement and request processing
     When the administrator resets the search
     Then all leave filters should return to their defaults
 
-  @authorization @role-ess
+  @leave @regression @authorization @role-ess
   Scenario: ESS user cannot assign or approve leave
     Given an ESS user is logged in
     When the user opens administrative leave routes directly

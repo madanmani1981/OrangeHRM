@@ -1,11 +1,10 @@
-@authentication @regression
 Feature: Authentication and session security
   OrangeHRM must authenticate users and protect access to business data.
 
   Background:
     Given the OrangeHRM login page is open
 
-  @smoke
+  @authentication @regression @smoke
   Scenario: User signs in and signs out successfully
     When the user signs in with valid credentials
     Then the Dashboard should be displayed
@@ -13,7 +12,7 @@ Feature: Authentication and session security
     Then the login page should be displayed
     And a protected page should redirect to login
 
-  @negative
+  @authentication @regression @negative
   Scenario Outline: Login rejects invalid credentials
     When the user signs in with username "<username>" and password "<password>"
     Then the message "Invalid credentials" should be displayed
@@ -25,7 +24,7 @@ Feature: Authentication and session security
       | Admin        | invalid-password |
       | unknown-user | invalid-password |
 
-  @validation
+  @authentication @regression @validation
   Scenario Outline: Login requires both credentials
     When the user signs in with username "<username>" and password "<password>"
     Then "<field>" should show the message "Required"
@@ -35,7 +34,7 @@ Feature: Authentication and session security
       |          | admin123 | Username |
       | Admin    |          | Password |
 
-  @password-reset
+  @authentication @regression @password-reset
   Scenario: User requests and cancels password reset
     When the user opens Forgot your password
     And submits the request without a username
@@ -43,7 +42,7 @@ Feature: Authentication and session security
     When the user cancels the request
     Then the login page should be displayed
 
-  @session @security
+  @authentication @regression @session @security
   Scenario: Logged-out browser history does not restore protected content
     Given the user has signed in and signed out
     When the user navigates back in browser history

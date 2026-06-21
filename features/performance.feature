@@ -1,11 +1,10 @@
-@performance @regression
 Feature: Performance measurement and review
   Administrators and employees must manage KPIs, trackers, and review cycles.
 
   Background:
     Given the administrator is logged in
 
-  @kpi @crud
+  @performance @regression @kpi @crud
   Scenario: Administrator manages a KPI
     Given a job title exists
     When the administrator creates a unique KPI with valid ratings
@@ -15,7 +14,7 @@ Feature: Performance measurement and review
     When the administrator confirms deletion of the KPI
     Then the KPI should no longer be listed
 
-  @kpi @validation
+  @performance @regression @kpi @validation
   Scenario Outline: KPI creation validates rating input
     When the administrator submits a KPI with "<condition>"
     Then the KPI should not be saved
@@ -30,7 +29,7 @@ Feature: Performance measurement and review
       | nonnumeric rating             | number validation |
       | minimum greater than maximum  | range validation  |
 
-  @tracker @crud @role-based
+  @performance @regression @tracker @crud @role-based
   Scenario: Administrator creates a tracker and employee records a log
     Given an active employee and reviewer exist
     When the administrator creates a performance tracker
@@ -38,7 +37,7 @@ Feature: Performance measurement and review
     When the employee adds a tracker log with a rating and comment
     Then the log should appear in tracker history
 
-  @review @workflow @smoke
+  @performance @regression @review @workflow @smoke
   Scenario: Employee performance review reaches completion
     Given KPIs and reviewers are configured for an employee
     When the administrator activates a review with valid dates
@@ -46,7 +45,7 @@ Feature: Performance measurement and review
     Then the review status should become Completed
     And the completed review should be found by employee and status
 
-  @review @date-picker @validation
+  @performance @regression @review @date-picker @validation
   Scenario Outline: Performance review validates dates
     When the administrator creates a review with "<condition>"
     Then the review should not be activated
@@ -60,7 +59,7 @@ Feature: Performance measurement and review
       | invalid date format       | valid-date validation |
       | end before start          | date-range validation |
 
-  @review @search @filter
+  @performance @regression @review @search @filter
   Scenario: Employee-review search combines and resets filters
     Given reviews exist across employees, jobs, sub-units, statuses, and dates
     When the administrator filters reviews by all supported criteria
@@ -68,7 +67,7 @@ Feature: Performance measurement and review
     When the administrator resets the search
     Then all review filters should return to their defaults
 
-  @authorization @role-ess
+  @performance @regression @authorization @role-ess
   Scenario: ESS user accesses only assigned performance work
     Given an ESS user is logged in
     When the user opens Performance

@@ -1,4 +1,3 @@
-@pim @regression
 Feature: Employee lifecycle management
   Administrators must create, find, maintain, and remove employee records.
 
@@ -6,7 +5,7 @@ Feature: Employee lifecycle management
     Given the administrator is logged in
     And the Employee List is open
 
-  @crud @smoke
+  @pim @regression @crud @smoke
   Scenario: Administrator manages an employee through the complete lifecycle
     When the administrator creates an employee with a unique identity
     Then a success toast should confirm the employee was saved
@@ -16,13 +15,13 @@ Feature: Employee lifecycle management
     When the administrator confirms deletion of the employee
     Then the employee should not be found
 
-  @login-details @crud
+  @pim @regression @login-details @crud
   Scenario: Administrator creates an employee with ESS login access
     When the administrator creates an employee with enabled login details and a unique username
     Then the employee and system user should be saved
     And the new user should be able to sign in
 
-  @validation
+  @pim @regression @validation
   Scenario Outline: Employee creation rejects invalid identity data
     When the administrator submits an employee with "<condition>"
     Then the employee should not be saved
@@ -34,7 +33,7 @@ Feature: Employee lifecycle management
       | last name empty       | Required               |
       | an existing employee id | Already exists       |
 
-  @search @filter
+  @pim @regression @search @filter
   Scenario: Employee search combines and resets filters
     Given employees exist across job titles, statuses, supervisors, and sub-units
     When the administrator searches by employee name, id, status, supervisor, job title, and sub-unit
@@ -42,7 +41,7 @@ Feature: Employee lifecycle management
     When the administrator resets the search
     Then all employee filters should return to their defaults
 
-  @upload
+  @pim @regression @upload
   Scenario Outline: Employee photograph upload validates files
     When the administrator adds an employee with "<file>" as the photograph
     Then the photograph outcome should be "<outcome>"
@@ -53,7 +52,7 @@ Feature: Employee lifecycle management
       | an unsupported file type     | file rejected            |
       | a file larger than the limit | size validation displayed |
 
-  @import @upload @download
+  @pim @regression @import @upload @download
   Scenario: Administrator uses the employee data-import workflow
     When the administrator downloads the Data Import template
     Then a CSV template should be downloaded
@@ -61,7 +60,7 @@ Feature: Employee lifecycle management
     Then the import result should report the processed records
     And imported employees should be available in Employee List
 
-  @import @negative
+  @pim @regression @import @negative
   Scenario Outline: Employee data import rejects unusable files
     When the administrator imports "<file>"
     Then the file should not create employee records

@@ -120,7 +120,7 @@ npm run format:check
 Run one scenario or Scenario Outline example by setting a feature path with a line number:
 
 ```powershell
-$env:FEATURE_PATH='features/navigation/dashboard.feature:15'
+$env:FEATURE_PATH='features/dashboard.feature:15'
 npm run test:focus
 ```
 

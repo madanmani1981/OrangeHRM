@@ -59,7 +59,7 @@ export class MyInfoPage extends BasePage {
   }
 
   async assertProfileNotSaved() {
-    await expect(this.page.locator('.oxd-form')).toBeVisible();
+    await expect(this.page.locator('.oxd-form').first()).toBeVisible();
   }
 
   async createRelatedRecord(section) {

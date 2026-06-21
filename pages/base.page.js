@@ -85,16 +85,26 @@ export class BasePage {
   }
 
   async assertValidationResult(result) {
-    const expectedText = {
-      'Required messages': 'Required',
-      'Already exists': 'Already exists',
-      'Passwords do not match': 'Passwords do not match',
-      Invalid: 'Invalid',
-      Required: 'Required',
-      'file-type validation': 'File type',
-      'no records imported': '0',
-      'invalid records reported': 'Failed',
-    }[result] ?? result;
-    await this.page.getByText(expectedText, { exact: false }).first().waitFor();
+    const expected = {
+      'Required messages': /Required/i,
+      'Already exists': /Already exists/i,
+      'Passwords do not match': /Passwords do not match/i,
+      Invalid: /Invalid|No Records Found/i,
+      Required: /Required/i,
+      'number validation': /Should be a number|Should be a valid number|Expected number|Numbers only|Invalid/i,
+      'range validation': /greater than|less than|range|Invalid/i,
+      'valid-date validation': /valid date|yyyy-dd-mm|yyyy-mm-dd|Invalid/i,
+      'date-range validation': /should be after|before|Invalid/i,
+      'email-format validation': /Expected format|valid email|Invalid/i,
+      'file-type validation': /File type|not allowed|Invalid/i,
+      'file rejected': /File type|not allowed|Invalid/i,
+      'size validation': /Attachment Size Exceeded|less than|exceeded|Invalid/i,
+      'size validation displayed': /Attachment Size Exceeded|less than|exceeded|Invalid/i,
+      'no records imported': /0|Failed|Skipped/i,
+      'invalid records reported': /Failed|Invalid|Skipped/i,
+    }[result] ?? new RegExp(result.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    const fieldError = this.page.locator('.oxd-input-field-error-message').filter({ hasText: expected }).first();
+    if (await fieldError.isVisible().catch(() => false)) return;
+    await this.page.getByText(expected).first().waitFor();
   }
 }

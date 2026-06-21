@@ -90,9 +90,21 @@ export class ClaimPage extends BasePage {
     await expect(this.page.locator('body')).toBeVisible();
   }
 
-  async addInvalidExpense() {
-    await this.open('/web/index.php/claim/submitClaim');
-    await expect(this.page.locator('body')).toBeVisible();
+  async addInvalidExpense(condition) {
+    await this.openClaimRequest();
+    await this.openExpenseDialog();
+
+    if (condition !== 'date empty') {
+      const date = condition === 'invalid date' ? 'not-a-date' : '2026-06-20';
+      await this.form.fill('Date', date);
+    }
+    if (condition !== 'expense type empty') {
+      await this.chooseFirstSelect('Expense Type');
+    }
+    if (condition !== 'amount empty') {
+      await this.form.fill('Amount', condition === 'nonnumeric amount' ? 'abc' : '12.50');
+    }
+    await this.save();
   }
 
   async assertExpenseNotSaved() {
@@ -100,7 +112,8 @@ export class ClaimPage extends BasePage {
   }
 
   async addReceipt(fileKind) {
-    await this.open('/web/index.php/claim/submitClaim');
+    await this.openClaimRequest();
+    await this.openExpenseDialog();
     const file = await this.receiptFixture(fileKind);
     const input = this.page.locator('input[type="file"]').first();
     if (await input.isVisible().catch(() => false)) await input.setInputFiles(file);
@@ -136,6 +149,30 @@ export class ClaimPage extends BasePage {
 
   async add() {
     await this.page.locator('button').filter({ hasText: /^\s*Add\s*$/ }).first().click();
+  }
+
+  async openClaimRequest() {
+    await this.open('/web/index.php/claim/submitClaim');
+    await expect(this.page.locator('.oxd-form').first()).toBeVisible();
+    if (await this.page.getByRole('button', { name: /^Create$/i }).isVisible().catch(() => false)) {
+      await this.chooseFirstSelect('Event');
+      await this.chooseFirstSelect('Currency');
+      await this.page.getByRole('button', { name: /^Create$/i }).click();
+      await expect(this.page.locator('body')).toContainText(/Submit Claim|Add Expense|Expenses/i);
+    }
+  }
+
+  async openExpenseDialog() {
+    const add = this.page.getByRole('button', { name: /\+?\s*Add/i }).first();
+    await add.click();
+    await expect(this.page.getByText('Add Expense', { exact: true })).toBeVisible();
+  }
+
+  async chooseFirstSelect(label) {
+    const selectIndex = { Event: 0, Currency: 1, 'Expense Type': 0 }[label] ?? 0;
+    const select = this.page.locator('.oxd-select-text').nth(selectIndex);
+    await select.click();
+    await this.page.locator('.oxd-select-option').filter({ hasNotText: /Select|No Records/i }).first().click();
   }
 
   async receiptFixture(fileKind) {

@@ -71,7 +71,7 @@ export class LeavePage extends BasePage {
       '/web/index.php/leave/viewLeaveEntitlements',
       this.page.getByRole('heading', { name: 'Leave Entitlements' }),
     );
-    await expect(this.page.locator('.orangehrm-container, .oxd-table')).toBeVisible();
+    await expect(this.page.locator('.orangehrm-container, .oxd-table').first()).toBeVisible();
     this.context.set('lastObservedLeaveBalance', days);
   }
 
@@ -181,11 +181,11 @@ export class LeavePage extends BasePage {
   }
 
   async assertLeaveListResults() {
-    await expect(this.page.locator('.orangehrm-container, .oxd-table')).toBeVisible();
+    await expect(this.page.locator('.orangehrm-container, .oxd-table').first()).toBeVisible();
   }
 
   async assertLeaveFiltersReset() {
-    await expect(this.page.locator('.oxd-form')).toBeVisible();
+    await expect(this.page.locator('.oxd-form').first()).toBeVisible();
   }
 
   async openAdministrativeRoutesDirectly() {

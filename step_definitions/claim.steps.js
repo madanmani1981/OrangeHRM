@@ -53,8 +53,8 @@ When('the employee adds an expense with {string} as the receipt', async function
   await this.app.claim.addReceipt(file);
 });
 
-Then('the receipt outcome should be {string}', async function () {
-  await this.app.claim.assertReceiptOutcome();
+Then('the receipt outcome should be {string}', async function (outcome) {
+  await this.app.claim.assertReceiptOutcome(outcome);
 });
 
 Given('claims exist across employees, events, statuses, and dates', async function () {

@@ -169,7 +169,7 @@ export class PimPage extends BasePage {
   async assertPhotographOutcome(outcome) {
     if (outcome === 'image displayed') {
       await this.feedback.toast('Success');
-      await expect(this.page.locator('.employee-image, .orangehrm-edit-employee-image')).toBeVisible();
+      await expect(this.page.locator('.employee-image, .orangehrm-edit-employee-image').first()).toBeVisible();
       return;
     }
     await this.page.getByText(/File type|Attachment Size Exceeded|Should be less than/i).first().waitFor();
@@ -215,7 +215,7 @@ export class PimPage extends BasePage {
     await this.openEmployeeList();
     await this.form.fill('Id', this.context.get('importEmployeeId'));
     await this.search();
-    await expect(this.page.locator('.oxd-table, .orangehrm-container')).toBeVisible();
+    await expect(this.page.locator('.oxd-table, .orangehrm-container').first()).toBeVisible();
   }
 
   async importFile(fileKind) {

@@ -119,9 +119,26 @@ export class PerformancePage extends BasePage {
     await expect(this.page.locator('.orangehrm-container, .oxd-form, body').first()).toBeVisible();
   }
 
-  async submitInvalidReview() {
+  async submitInvalidReview(condition) {
     await this.open('/web/index.php/performance/saveReview');
-    await expect(this.page.locator('.oxd-form, body').first()).toBeVisible();
+    await expect(this.page.locator('.oxd-form').first()).toBeVisible();
+
+    if (condition !== 'review period start empty') {
+      await this.form.fill(
+        'Review Period Start Date',
+        condition === 'invalid date format' ? 'not-a-date' : '2026-20-06',
+      );
+    }
+    if (condition !== 'review period end empty') {
+      await this.form.fill(
+        'Review Period End Date',
+        condition === 'end before start' ? '2026-19-06' : '2026-21-06',
+      );
+    }
+    if (condition !== 'due date empty') {
+      await this.form.fill('Due Date', '2026-22-06');
+    }
+    await this.page.getByRole('button', { name: /Activate/i }).click();
   }
 
   async assertReviewNotActivated() {

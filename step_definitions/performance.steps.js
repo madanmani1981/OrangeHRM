@@ -72,8 +72,8 @@ Then('the completed review should be found by employee and status', async functi
   await this.app.performance.assertReviewResults();
 });
 
-When('the administrator creates a review with {string}', async function () {
-  await this.app.performance.submitInvalidReview();
+When('the administrator creates a review with {string}', async function (condition) {
+  await this.app.performance.submitInvalidReview(condition);
 });
 
 Then('the review should not be activated', async function () {

@@ -33,6 +33,6 @@ export class FormComponent {
   }
 
   async validation(label, message) {
-    await this.group(label).getByText(message, { exact: false }).waitFor();
+    await this.group(label).getByText(message, { exact: false }).first().waitFor();
   }
 }

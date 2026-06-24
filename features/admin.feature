@@ -88,3 +88,8 @@ Feature: User, organization, and reference-data administration
     When the user opens an Admin route directly
     Then administrative data should not be displayed
     And the user should be denied access or redirected
+
+
+
+
+    And the user should be denied access or redirected
